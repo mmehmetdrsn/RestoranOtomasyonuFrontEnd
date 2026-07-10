@@ -3,7 +3,384 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
+    <title>Giriş Paneli</title>
+   <style>
+    *{
+        margin:0;
+        padding:0;
+        box-sizing:border-box;
+    }
+    /*Ana KArta*/
+    body{
+        max-width: 440px;
+        width: 100%;
+        background: #ffffff;
+        border-radius: 28px;
+        padding: 2rem 2rem 1.8rem;
+        box-shadow:0 12px 30px rgba(0, 0, 0, 0.06);
+    }
+    /*Başlık*/
+    .header{
+        text-align: center;
+        margin-bottom: 1.8rem;
+    }
+    .header h1{
+        font-size: 1.8rem;
+        color: #0a1a2b;
+        font-weight: 700;
+        padding-top: 12px;
+    }
+
+    /*İstatistikler*/
+    .stats{
+        display: flex;
+        justify-content: space-around;
+        background: #f7faff;
+        border-radius: 50px;
+        padding: 10px 5px;
+        margin-bottom: 2rem;
+        border: 1px solid #e5eaf0;
+    }
+    .stat{
+        text-align : center;
+        flex: 1;
+    }
+    .stat.number {
+        font-size: 1.3rem;
+        font-weight: 700;
+        color: #0a1a2b;
+    }
+    .stat.label {
+        font-size: 0.65rem;
+        text-transform: uppercase;
+        color: #667e96;
+        letter-spacing: 0.3px;
+    }
+    /* Form */
+    .form-title {
+        font-size:1.1rem;
+        font-weight: 600;
+        color: #0a1a2b;
+        margin-bottom: 1.5rem;
+    }
+    .form-title small{
+        font-weight: 400;
+        color: #667e96;
+        font-size: 0.85rem;
+        display: block;
+        margin-top: 3px;
+    }
+    .input-group{
+        margin-bottom: 1.2rem;
+    }
+    .input-group label{
+        display: block;
+        font-size: 0.7rem;
+        font-weight: 600;
+        text-transform: uppercase;
+        color: #2a4057;
+        margin-bottom: 5px;
+        letter-spacing: 0.3px;
+    }
+    .input-group input{
+        width: 100%;
+        padding: 12px 16px;
+       border: 1.5px solid #dce3ec;
+       border-radius:30px;
+       font-size: 0.95rem;
+       background: #ffffff;
+       outline: none;
+       transition: 0.2s;
+       color: #0a1a2b;
+    }
+    .input-group input:focus{
+        border-color: #c9a86c;
+        box-shadow: 0 0 0 3px rgba(201, 168, 108, 0.15);
+    }
+    .input-group input::placeholder{
+        color: #a5b8cd;
+    }
+    /* Hatırla & Şifremi unuttum*/
+    .options {
+        display: flex;
+        justify-content: space-between;
+        align-items:center;
+        margin: 6px 0 20px;
+        flex-wrap: wrap;
+        gap: 5px;
+    }
+    .options label{
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        font-size: 0.9rem;
+        color: #2a4057;
+        cursor: pointer;
+    }
+    .options label input[type="checkbox"]{
+        width: 17px;
+        height: 17px;
+        accent-color: #c9a86c;
+        cursor: pointer;
+    }
+    .options a{
+        color: #c9a86c;
+        text-decoration: none;
+        font-size: 0.9rem;
+        font-weight: 500;
+    }
+    .options a:hover{
+        text-decoration: underline;
+    }
+    /* Giriş Butonu */
+    .btn-login{
+        width: 100%;
+       background: #0a1a2b;
+       color:white;
+       border:none;
+       padding: 14px;
+       border-radius: 40px;
+       font-size: 1rem;
+       font-weight: 600;
+       cursor: pointer;
+       transition: 0.2s;
+    }
+    .btn-login:hover{
+        background: #1c3148;
+        transform:scale(1.01);
+    }
+    /*veya*/
+    .or-divider{
+        display: flex;
+        align-items: center;
+        gap: 15px;
+        margin: 22px 0 18px;
+        color: #8aa0b6;
+        font-size: 0.85rem;
+    }
+    .or-divider::before,
+    .or-divider::after{
+        content: "";
+        flex: 1;
+        height: 1px;
+        background: #dce3ec;
+    }
+    /*Hızlı Erişim Rolleri*/
+    .roles {
+        display: flex;
+       gap: 10px;
+       flex-wrap: wrap;
+       justify-content: center;
+       margin-bottom: 10px;
+    }
+    .role {
+        background: #f2f6fc;
+        border: 1px solid #dce3ec;
+        border-radius: 60px;
+        padding: 8px 18px;
+        font-size: 0.8rem;
+        color: #1a334b;
+        transition: 0.15s;
+        flex: 1 0 auto;
+        text-align: center;
+    }
+    .role:hover{
+        background: #e6edf8;
+        border-color: #c9a86c;
+    }
+     .role.active {
+            background: #0a1a2b;
+            border-color: #0a1a2b;
+            color: white;
+        }
+
+        /* Alt kısım */
+        .footer {
+            text-align: center;
+            margin-top: 1.8rem;
+            padding-top: 1.2rem;
+            border-top: 1px solid #e8edf3;
+            font-size: 0.9rem;
+            color: #556f87;
+        }
+
+        .footer a {
+            color: #0a1a2b;
+            font-weight: 600;
+            text-decoration: none;
+        }
+
+        .footer a:hover {
+            text-decoration: underline;
+        }
+
+        /* Mesaj kutusu */
+        .message {
+            background: #eaf4ea;
+            color: #1d5a2b;
+            padding: 10px 16px;
+            border-radius: 30px;
+            font-size: 0.9rem;
+            text-align: center;
+            margin-top: 16px;
+            display: none;
+            border: 1px solid #b8d9b8;
+        }
+
+        .message.error {
+            background: #fde8e8;
+            color: #9e2b2b;
+            border-color: #f5c2c2;
+        }
+    </style>
+</head>
+<body>
+
+
+
+    <div class="container">
+
+  <!-- BAŞLIK -->
+        <div class="header">
+            <h1>Her Masada Mükemmellik</h1>
+            <p>Sipariş, mutfak, rezervasyon ve raporlama tek platformda</p>
+        </div>
+
+          <!-- FORM -->
+        <div class="form-title">
+            Giriş Yapın
+            <small>Yönetim panelinize erişmek için bilgilerinizi girin.</small>
+        </div>
+
+        <form id="loginForm">
+            <div class="input-group">
+                <label for="email">E-Posta Adresi</label>
+                <input type="email" id="email" placeholder="ornek@restoran.com" value="admin@restoran.com">
+            </div>
+
+            <div class="input-group">
+                <label for="password">Şifre</label>
+                <input type="password" id="password" placeholder="••••••••" value="123456">
+            </div>
+
+            <div class="options">
+                <label>
+                    <input type="checkbox" id="rememberMe" checked> Beni hatırla
+                </label>
+                <a href="#">Şifremi unuttum</a>
+            </div>
+
+            <button type="submit" class="btn-login">Giriş Yap</button>
+        </form>
+
+        <!-- veya -->
+        <div class="or-divider">veya</div>
+
+        <!-- HIZLI ERİŞİM ROLLERİ -->
+        <div class="roles">
+            <span class="role active" data-role="admin">Yönetici</span>
+            <span class="role" data-role="waiter">Garson</span>
+            <span class="role" data-role="cashier">Kasiyer</span>
+        </div>
+
+        <!-- MESAJ KUTUSU -->
+        <div id="messageBox" class="message"></div>
+
+        <!-- FOOTER -->
+        <div class="footer">
+            Hesabınız yok mu? <a href="#">Yöneticinizle iletişime geçin</a>
+        </div>
+
+    </div>
+
+    script>
+        document.addEventListener('DOMContentLoaded', function() {
+
+            const form = document.getElementById('loginForm');
+            const emailInput = document.getElementById('email');
+            const passwordInput = document.getElementById('password');
+            const rememberCheck = document.getElementById('rememberMe');
+            const messageBox = document.getElementById('messageBox');
+            const roleButtons = document.querySelectorAll('.role');
+
+            // Rol butonlarına tıklama
+            roleButtons.forEach(btn => {
+                btn.addEventListener('click', function() {
+                    // Aktif sınıfını temizle
+                    roleButtons.forEach(b => b.classList.remove('active'));
+                    this.classList.add('active');
+
+                    // Role göre email ve şifre doldur
+                    const role = this.dataset.role;
+                    if (role === 'admin') {
+                        emailInput.value = 'admin@restoran.com';
+                        passwordInput.value = 'admin123';
+                    } else if (role === 'waiter') {
+                        emailInput.value = 'garson@restoran.com';
+                        passwordInput.value = 'garson123';
+                    } else if (role === 'cashier') {
+                        emailInput.value = 'kasiyer@restoran.com';
+                        passwordInput.value = 'kasiyer123';
+                    }
+                    // Mesaj kutusunu gizle
+                    messageBox.style.display = 'none';
+                    messageBox.className = 'message';
+                });
+            });
+
+            // Form gönderimi
+            form.addEventListener('submit', function(e) {
+                e.preventDefault();
+
+                const email = emailInput.value.trim();
+                const password = passwordInput.value.trim();
+
+                // Basit validasyon
+                if (!email || !password) {
+                    showMessage('Lütfen e-posta ve şifrenizi girin.', 'error');
+                    return;
+                }
+
+                if (!email.includes('@') || !email.includes('.')) {
+                    showMessage('Geçerli bir e-posta adresi girin.', 'error');
+                    return;
+                }
+
+                if (password.length < 4) {
+                    showMessage('Şifre en az 4 karakter olmalıdır.', 'error');
+                    return;
+                }
+
+                // Başarılı giriş
+                showMessage('Giriş başarılı! Hoş geldiniz.', '');
+                console.log('Giriş bilgileri:', { 
+                    email: email, 
+                    password: password, 
+                    remember: rememberCheck.checked 
+                });
+            });
+
+            // Mesaj gösterme fonksiyonu
+            function showMessage(text, type) {
+                messageBox.textContent = text;
+                messageBox.className = 'message';
+                if (type === 'error') {
+                    messageBox.classList.add('error');
+                }
+                messageBox.style.display = 'block';
+
+                // 5 saniye sonra otomatik gizle
+                clearTimeout(window.msgTimeout);
+                window.msgTimeout = setTimeout(() => {
+                    messageBox.style.display = 'none';
+                    messageBox.className = 'message';
+                }, 5000);
+            }
+        });
+    </script>
+
+
+   </style>
 </head>
 <body>
     

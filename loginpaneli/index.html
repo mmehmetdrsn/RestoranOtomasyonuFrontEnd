@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Giriş Paneli - Restoran Otomasyonu</title>
+    
+    <!-- CSS'yi bağla -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="container">
+
+        <!-- SOL TARAF - Form -->
+        <div class="form-section">
+
+            <!-- BAŞLIK -->
+            <div class="header">
+                <h1>Her Masada <span>Mükemmellik</span></h1>
+                <p>Her tabakta bir hikaye, her siparişte bir tebessüm.</p>
+            </div>
+
+            <!-- İSTATİSTİKLER -->
+            <div class="stats">
+                <div class="stat">
+                    <!-- Boş bırakılmış, doldurulabilir -->
+                </div>
+                <div class="stat">
+                    <!-- Boş bırakılmış, doldurulabilir -->
+                </div>
+            </div>
+
+            <!-- FORM -->
+            <div class="form-title">
+                Giriş Yapın
+                <small>Yönetim panelinize erişmek için bilgilerinizi girin.</small>
+            </div>
+
+            <form id="loginForm">
+                <div class="input-group">
+                    <label for="email">E-Posta Adresi</label>
+                    <input type="email" id="email" placeholder="ornek@restoran.com" value="admin@restoran.com">
+                </div>
+
+                <div class="input-group">
+                    <label for="password">Şifre</label>
+                    <input type="password" id="password" placeholder="••••••••" value="123456">
+                </div>
+
+                <div class="options">
+                    <label>
+                        <input type="checkbox" id="rememberMe" checked> Beni hatırla
+                    </label>
+                    <a href="#">Şifremi unuttum</a>
+                </div>
+
+                <button type="submit" class="btn-login">Giriş Yap</button>
+            </form>
+
+            <!-- veya -->
+            <div class="or-divider">veya</div>
+
+            <!-- HIZLI ERİŞİM ROLLERİ -->
+            <div class="roles">
+                <span class="role active" data-role="admin">Yönetici</span>
+                <span class="role" data-role="waiter">Garson</span>
+                <span class="role" data-role="cashier">Kasiyer</span>
+            </div>
+
+            <!-- MESAJ KUTUSU -->
+            <div id="messageBox" class="message"></div>
+
+            <!-- FOOTER -->
+            <div class="footer">
+                Hesabınız yok mu? <a href="#">Yöneticinizle iletişime geçin</a>
+            </div>
+        </div>
+
+        <!-- SAĞ TARAF - Resim -->
+        <div class="image-section"></div>
+
+    </div>
+
+    <!-- JavaScript'i bağla (EN SONDA!) -->
+    <script src="script.js"></script>
+
+</body>
+</html>

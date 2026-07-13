@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Paneli - Restoran Otomasyonu</title>
+    
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    
+    <!-- Ana Stil -->
+    <link rel="stylesheet" href="style.css">
+    
+    <!-- Admin Özel Stil -->
+    <link rel="stylesheet" href="admin.css">
+</head>
+<body>
+
+    <!-- =============================================
+    SIDEBAR
+    ============================================== -->
+    <aside class="sidebar">
+        <div class="logo">
+            <i class="fas fa-utensils"></i>
+            <span>Resto<span>Yönetim</span></span>
+        </div>
+
+        <div class="menu-label">Ana Menü</div>
+        <a href="admin-panel.html" class="menu-item active">
+            <i class="fas fa-th-large"></i>
+            <span>Dashboard</span>
+        </a>
+        <a href="masa-yonetimi.html" class="menu-item">
+            <i class="fas fa-chair"></i>
+            <span>Masa Yönetimi</span>
+            <span class="badge">12</span>
+        </a>
+        <a href="urun-yonetimi.html" class="menu-item">
+            <i class="fas fa-box"></i>
+            <span>Ürün Yönetimi</span>
+        </a>
+        <a href="siparis-yonetimi.html" class="menu-item">
+            <i class="fas fa-receipt"></i>
+            <span>Siparişler</span>
+            <span class="badge">8</span>
+        </a>
+        <a href="rezervasyon.html" class="menu-item">
+            <i class="fas fa-calendar-check"></i>
+            <span>Rezervasyon</span>
+            <span class="badge">5</span>
+        </a>
+        <a href="uye-yonetimi.html" class="menu-item">
+            <i class="fas fa-users"></i>
+            <span>Üye Yönetimi</span>
+        </a>
+
+        <div class="menu-label">Yönetim</div>
+        <a href="personel-yonetimi.html" class="menu-item">
+            <i class="fas fa-user-tie"></i>
+            <span>Personel</span>
+        </a>
+        <a href="odeme.html" class="menu-item">
+            <i class="fas fa-money-bill-wave"></i>
+            <span>Ödemeler</span>
+        </a>
+        <a href="raporlar.html" class="menu-item">
+            <i class="fas fa-chart-bar"></i>
+            <span>Raporlar</span>
+        </a>
+        <a href="depo-yonetimi.html" class="menu-item">
+            <i class="fas fa-warehouse"></i>
+            <span>Depo/Stok</span>
+        </a>
+
+        <div class="logout">
+            <div class="menu-label">Sistem</div>
+            <a href="#" class="menu-item" id="logoutBtn">
+                <i class="fas fa-sign-out-alt"></i>
+                <span>Çıkış Yap</span>
+            </a>
+        </div>
+    </aside>
+
+    <!-- =============================================
+    MAIN CONTENT
+    ============================================== -->
+    <main class="main-content">
+
+        <!-- TOPBAR -->
+        <div class="topbar">
+            <div class="topbar-left">
+                <h1>Dashboard</h1>
+                <p id="clock">15 Ağustos 2024 - Perşembe</p>
+            </div>
+            <div class="topbar-right">
+                <div class="search-box">
+                    <i class="fas fa-search"></i>
+                    <input type="text" id="searchInput" placeholder="Ara...">
+                </div>
+                <div class="profile">
+                    <div class="avatar">A</div>
+                    <div>
+                        <div class="name">Admin</div>
+                        <div class="role">Yönetici</div>
+                    </div>
+                    <i class="fas fa-chevron-down" style="color:#667e96;font-size:12px;"></i>
+                </div>
+            </div>
+        </div>
+
+        <!-- STATS CARDS -->
+        <div class="stats-grid">
+            <div class="stat-card">
+                <div class="stat-icon gold"><i class="fas fa-coins"></i></div>
+                <div class="stat-number">₺12.450</div>
+                <div class="stat-label">Bugünkü Ciro</div>
+                <div class="stat-change up"><i class="fas fa-arrow-up"></i> %12 artış</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon blue"><i class="fas fa-receipt"></i></div>
+                <div class="stat-number">42</div>
+                <div class="stat-label">Bugünkü Sipariş</div>
+                <div class="stat-change up"><i class="fas fa-arrow-up"></i> %8 artış</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon green"><i class="fas fa-users"></i></div>
+                <div class="stat-number">12</div>
+                <div class="stat-label">Personel Sayısı</div>
+                <div class="stat-change up"><i class="fas fa-arrow-up"></i> 2 yeni</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon red"><i class="fas fa-chair"></i></div>
+                <div class="stat-number">65%</div>
+                <div class="stat-label">Masa Doluluk</div>
+                <div class="stat-change up"><i class="fas fa-arrow-up"></i> 5 boş</div>
+            </div>
+        </div>
+
+        <!-- CHARTS -->
+        <div class="charts-grid">
+            <div class="chart-card">
+                <div class="chart-header">
+                    <h3><i class="fas fa-chart-line" style="color:#c9a86c;margin-right:8px;"></i>Haftalık Ciro</h3>
+                    <a href="raporlar.html">Detay →</a>
+                </div>
+                <div class="chart-placeholder">
+                    <div class="chart-bar" style="--h:120px;"></div>
+                    <div class="chart-bar" style="--h:80px;"></div>
+                    <div class="chart-bar" style="--h:150px;"></div>
+                    <div class="chart-bar" style="--h:100px;"></div>
+                    <div class="chart-bar" style="--h:180px;"></div>
+                    <div class="chart-bar" style="--h:140px;"></div>
+                    <div class="chart-bar" style="--h:160px;"></div>
+                </div>
+            </div>
+            <div class="chart-card">
+                <div class="chart-header">
+                    <h3><i class="fas fa-fire" style="color:#c9a86c;margin-right:8px;"></i>En Çok Satanlar</h3>
+                    <a href="raporlar.html">Detay →</a>
+                </div>
+                <ul class="product-list">
+                    <li>
+                        <span class="rank gold">1</span>
+                        <div class="product-info">
+                            <div class="name">Pizza</div>
+                            <div class="qty">45 adet</div>
+                        </div>
+                        <div class="product-price">₺2.025</div>
+                    </li>
+                    <li>
+                        <span class="rank silver">2</span>
+                        <div class="product-info">
+                            <div class="name">Hamburger</div>
+                            <div class="qty">38 adet</div>
+                        </div>
+                        <div class="product-price">₺1.330</div>
+                    </li>
+                    <li>
+                        <span class="rank bronze">3</span>
+                        <div class="product-info">
+                            <div class="name">Kola</div>
+                            <div class="qty">35 adet</div>
+                        </div>
+                        <div class="product-price">₺525</div>
+                    </li>
+                    <li>
+                        <span class="rank">4</span>
+                        <div class="product-info">
+                            <div class="name">Sütlaç</div>
+                            <div class="qty">28 adet</div>
+                        </div>
+                        <div class="product-price">₺560</div>
+                    </li>
+                    <li>
+                        <span class="rank">5</span>
+                        <div class="product-info">
+                            <div class="name">Baklava</div>
+                            <div class="qty">22 adet</div>
+                        </div>
+                        <div class="product-price">₺550</div>
+                    </li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- ACTIVITY -->
+        <div class="chart-card">
+            <div class="chart-header">
+                <h3><i class="fas fa-clock" style="color:#c9a86c;margin-right:8px;"></i>Son Aktiviteler</h3>
+                <a href="#">Tümü →</a>
+            </div>
+            <ul class="activity-list">
+                <li>
+                    <span class="activity-icon gold"><i class="fas fa-plus"></i></span>
+                    <span class="activity-text"><strong>Yeni sipariş #1024</strong> - Masa 12</span>
+                    <span class="activity-time">14:30</span>
+                </li>
+                <li>
+                    <span class="activity-icon blue"><i class="fas fa-calendar-plus"></i></span>
+                    <span class="activity-text"><strong>Rezervasyon eklendi</strong> - Ali Yılmaz, 4 kişi</span>
+                    <span class="activity-time">14:15</span>
+                </li>
+                <li>
+                    <span class="activity-icon green"><i class="fas fa-money-bill"></i></span>
+                    <span class="activity-text"><strong>Ödeme alındı</strong> - Masa 8, ₺240</span>
+                    <span class="activity-time">14:00</span>
+                </li>
+                <li>
+                    <span class="activity-icon red"><i class="fas fa-check-circle"></i></span>
+                    <span class="activity-text"><strong>Sipariş tamamlandı</strong> - #1020</span>
+                    <span class="activity-time">13:45</span>
+                </li>
+            </ul>
+        </div>
+
+    </main>
+
+    <!-- =============================================
+    JAVASCRIPT
+    ============================================== -->
+    <script src="auth.js"></script>
+    <script src="admin.js"></script>
+
+</body>
+</html>
